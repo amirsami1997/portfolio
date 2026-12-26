@@ -1,0 +1,109 @@
+
+<section class="experience section" id="experience">
+  <div class="container-fluid">
+    <div class="experience__header">
+      <span class="experience__eyebrow">
+        <span class="experience__eyebrow-line"></span>
+        {{ sectionInfo.eyebrow }}
+      </span>
+
+      <h2 class="experience__title">
+        {{ sectionInfo.title }} <span>{{ sectionInfo.highlightedTitle }}</span>
+      </h2>
+
+      <p class="experience__description">
+        {{ sectionInfo.description }}
+      </p>
+    </div>
+
+    <div class="experience__timeline">
+      @for (item of experiences; track item.company + item.position; let i = $index) {
+        <article class="experience-item">
+          <div class="experience-item__marker">
+            <span>{{ (i + 1).toString().padStart(2, '0') }}</span>
+          </div>
+
+          <div class="experience-item__card">
+            <div class="experience-item__top">
+              <div class="experience-item__heading">
+                <span class="experience-item__company">
+                  <i class="fa-solid fa-building" aria-hidden="true"></i>
+                  {{ item.company }}
+                </span>
+
+                <h3 class="experience-item__position">
+                  {{ item.position }}
+                </h3>
+              </div>
+
+              @if (item.current) {
+                <span class="experience-item__current">
+                  <span></span>
+                  Current Role
+                </span>
+              }
+            </div>
+
+            <div class="experience-item__meta">
+              <span>
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                {{ item.period }}
+              </span>
+
+              @if (item.employmentType) {
+                <span>
+                  <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                  {{ item.employmentType }}
+                </span>
+              }
+
+              @if (item.location) {
+                <span>
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  {{ item.location }}
+                </span>
+              }
+            </div>
+
+            <p class="experience-item__description">
+              {{ item.description }}
+            </p>
+
+            <div class="experience-item__responsibilities">
+              <h4>
+                <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                Key Responsibilities
+              </h4>
+
+              <ul>
+                @for (responsibility of item.responsibilities; track responsibility) {
+                  <li>
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    <span>{{ responsibility }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="experience-item__technologies">
+              @for (technology of item.technologies; track technology) {
+                <span>{{ technology }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="experience__footer">
+      <div class="experience__footer-icon">
+        <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+      </div>
+
+      <div>
+        <h3>{{ footerInfo.title }}</h3>
+        <p>{{ footerInfo.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>

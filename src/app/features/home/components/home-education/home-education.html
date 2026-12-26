@@ -1,0 +1,94 @@
+
+<section class="education section" id="education">
+  <div class="container-fluid">
+    <div class="education__header">
+      <span class="education__eyebrow">
+        {{ sectionInfo.eyebrow }}
+      </span>
+
+      <h2 class="education__title">
+        {{ sectionInfo.title }}
+        <span>{{ sectionInfo.highlightedTitle }}</span>
+      </h2>
+
+      <p class="education__description">
+        {{ sectionInfo.description }}
+      </p>
+    </div>
+
+    <div class="education__content">
+      <div class="education__column">
+        <div class="education__column-header">
+          <span class="education__column-icon">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+          </span>
+
+          <h3>Education</h3>
+        </div>
+
+        <div class="education__timeline">
+          @for (item of education; track item.degree) {
+            <article class="education__card">
+              <span class="education__card-icon">
+                <i class="fa-solid" [class]="item.icon" aria-hidden="true"></i>
+              </span>
+
+              <div class="education__card-content">
+                <h4>{{ item.degree }}</h4>
+
+                <p class="education__institution">
+                  {{ item.institution }}
+                </p>
+
+                <p class="education__card-description">
+                  {{ item.description }}
+                </p>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+
+      <div class="education__column">
+        <div class="education__column-header">
+          <span class="education__column-icon">
+            <i class="fa-solid fa-award" aria-hidden="true"></i>
+          </span>
+
+          <h3>Courses & Training</h3>
+        </div>
+
+        <div class="education__certifications">
+          @for (certificate of certifications; track certificate.name) {
+            <article class="education__certificate">
+              <div class="education__certificate-top">
+                <span class="education__certificate-icon">
+                  <i class="fa-solid" [class]="certificate.icon" aria-hidden="true"></i>
+                </span>
+
+                <span class="education__certificate-category">
+                  {{ certificate.category }}
+                </span>
+              </div>
+
+              <h4>{{ certificate.name }}</h4>
+
+              <p class="education__certificate-provider">
+                {{ certificate.provider }}
+              </p>
+
+              <p class="education__certificate-description">
+                {{ certificate.description }}
+              </p>
+
+              <span class="education__sample-badge">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                {{ certificate.status }}
+              </span>
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,232 @@
+
+<section class="hero section" id="home">
+  <div class="container-fluid">
+    <div class="hero__container">
+
+      <!-- Hero Content -->
+      <div class="hero__content">
+
+        <div class="hero__availability">
+          <span class="hero__availability-dot"></span>
+          {{ profile.experience }}
+        </div>
+
+        <p class="hero__greeting">Hello, I'm</p>
+
+        <h1 class="hero__title">
+          {{ profile.fullName }}
+          <span>{{ profile.role }}</span>
+        </h1>
+
+        <p class="hero__description">
+          {{ profile.description }}
+        </p>
+
+        <div class="hero__actions">
+
+          <a
+            class="hero__button hero__button--primary"
+            [href]="actions.primary.href"
+          >
+            {{ actions.primary.label }}
+            <i [class]="actions.primary.icon" aria-hidden="true"></i>
+          </a>
+
+          <a
+            class="hero__button hero__button--outline"
+            [href]="actions.secondary.href"
+          >
+            {{ actions.secondary.label }}
+            <i [class]="actions.secondary.icon" aria-hidden="true"></i>
+          </a>
+
+        </div>
+
+        <div class="hero__socials">
+          <span class="hero__socials-label">Find me on</span>
+
+          @for (social of socialLinks; track social.label) {
+            <a
+              class="hero__social-link"
+              [href]="social.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="social.label"
+              [title]="social.label"
+            >
+              <i
+                class="fa-brands"
+                [class]="social.icon"
+                aria-hidden="true"
+              ></i>
+            </a>
+          }
+        </div>
+
+      </div>
+
+      <!-- Code Visual -->
+      <div class="hero__visual">
+
+        <div class="hero__glow"></div>
+
+        <div class="hero__code-card">
+
+          <div class="hero__code-header">
+
+            <div class="hero__window-controls">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <span class="hero__file-name">
+              <i class="fa-brands fa-angular" aria-hidden="true"></i>
+              developer.ts
+            </span>
+
+            <i class="fa-solid fa-code hero__code-icon" aria-hidden="true"></i>
+
+          </div>
+
+          <div class="hero__code-body">
+
+            <!-- Line 1 -->
+            <div class="hero__code-line">
+              <span class="hero__line-number">1</span>
+              <span>
+                <span class="hero__code-purple">const</span>
+                <span class="hero__code-blue"> developer</span>
+                =
+                <span class="hero__code-yellow">{{ '{' }}</span>
+              </span>
+            </div>
+
+            <!-- Line 2 -->
+            <div class="hero__code-line">
+              <span class="hero__line-number">2</span>
+              <span class="hero__indent">
+                <span class="hero__code-blue">name</span>:
+                <span class="hero__code-green">
+                  '{{ profile.fullName }}'
+                </span>,
+              </span>
+            </div>
+
+            <!-- Line 3 -->
+            <div class="hero__code-line">
+              <span class="hero__line-number">3</span>
+              <span class="hero__indent">
+                <span class="hero__code-blue">role</span>:
+                <span class="hero__code-green">
+                  '{{ profile.role }}'
+                </span>,
+              </span>
+            </div>
+
+            <!-- Line 4 -->
+            <div class="hero__code-line">
+              <span class="hero__line-number">4</span>
+              <span class="hero__indent">
+                <span class="hero__code-blue">skills</span>:
+                <span class="hero__code-yellow"> [</span>
+              </span>
+            </div>
+
+            <!-- Dynamic Skills -->
+            @for (skill of codeSkills; track skill; let i = $index) {
+              <div class="hero__code-line">
+                <span class="hero__line-number">{{ i + 5 }}</span>
+
+                <span class="hero__indent hero__indent--double">
+                  <span class="hero__code-green">'{{ skill }}'</span>
+                  @if (!$last) {
+                    ,
+                  }
+                </span>
+              </div>
+            }
+
+            <!-- Close Skills Array -->
+            <div class="hero__code-line">
+              <span class="hero__line-number">
+                {{ codeSkills.length + 5 }}
+              </span>
+              <span class="hero__indent hero__code-yellow">],</span>
+            </div>
+
+            <!-- Passion -->
+            <div class="hero__code-line">
+              <span class="hero__line-number">
+                {{ codeSkills.length + 6 }}
+              </span>
+              <span class="hero__indent">
+                <span class="hero__code-blue">passion</span>:
+                <span class="hero__code-green">
+                  '{{ passion }}'
+                </span>
+              </span>
+            </div>
+
+            <!-- Close Developer Object -->
+            <div class="hero__code-line">
+              <span class="hero__line-number">
+                {{ codeSkills.length + 7 }}
+              </span>
+              <span class="hero__code-yellow">{{ '};' }}</span>
+            </div>
+
+            <!-- Export -->
+            <div class="hero__code-line hero__code-line--last">
+              <span class="hero__line-number">
+                {{ codeSkills.length + 8 }}
+              </span>
+
+              <span>
+                <span class="hero__code-purple">export default</span>
+                developer;
+                <span class="hero__cursor"></span>
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Code Footer -->
+          <div class="hero__code-footer">
+            <span>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              {{ codeFooter.status }}
+            </span>
+
+            <span>{{ codeFooter.language }}</span>
+          </div>
+
+        </div>
+
+        <!-- Floating Badges -->
+        @for (badge of badges; track badge.position) {
+          <div
+            class="hero__floating-badge"
+            [class.hero__floating-badge--top]="badge.position === 'top'"
+            [class.hero__floating-badge--bottom]="badge.position === 'bottom'"
+          >
+            <i [class]="badge.icon" aria-hidden="true"></i>
+            <span>{{ badge.label }}</span>
+          </div>
+        }
+
+        <div class="hero__decoration hero__decoration--one"></div>
+        <div class="hero__decoration hero__decoration--two"></div>
+
+      </div>
+
+    </div>
+
+    <!-- Scroll Indicator -->
+    <a class="hero__scroll" href="#about">
+      <span>Scroll to explore</span>
+      <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+    </a>
+
+  </div>
+</section>

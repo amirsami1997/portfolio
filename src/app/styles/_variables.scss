@@ -1,0 +1,50 @@
+:root {
+  // COLORS
+  --color-primary: #0b1120;
+  --color-secondary: #3b82f6;
+  --color-tertiary: #111b2e;
+
+  --color-background: #0b1120;
+  --color-surface: #111b2e;
+  --color-surface-hover: #182640;
+
+  --color-text: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-border: #263449;
+
+  --color-accent: #60a5fa;
+  --color-accent-hover: #3b82f6;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  // STATUS COLORS
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+
+  // TYPOGRAPHY
+  --font-primary: 1.8rem;
+  --font-secondary: 1.6rem;
+  --font-small: 1.4rem;
+  --font-xs: 1.2rem;
+
+  // HEADINGS
+  --font-h1: 5.6rem;
+  --font-h2: 3.6rem;
+  --font-h3: 2.4rem;
+
+  // TRANSITIONS
+  --transition: 0.3s ease;
+  --transition-fast: 0.15s ease;
+
+  // LAYOUT
+  --container-padding: 3rem;
+  --section-spacing: 8rem;
+  --border-radius: 1.2rem;
+  --border-radius-lg: 2rem;
+
+  // EFFECTS
+  --shadow-card: 0 0.8rem 3rem rgba(0, 0, 0, 0.2);
+  --shadow-glow: 0 0 2rem rgba(59, 130, 246, 0.15);
+}

@@ -1,0 +1,219 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  position: relative;
+  background: rgba(11, 17, 32, 0.88);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  backdrop-filter: blur(1.6rem);
+  -webkit-backdrop-filter: blur(1.6rem);
+}
+
+.navbar__container {
+  min-height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4rem;
+}
+
+.navbar__logo {
+  flex-shrink: 0;
+  color: var(--color-text);
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.08rem;
+  text-decoration: none;
+}
+
+.navbar__logo span {
+  color: var(--color-secondary);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.navbar__link {
+  position: relative;
+  padding: 1rem 0;
+  color: var(--color-text-secondary);
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0.2rem;
+  border-radius: 1rem;
+  background: var(--color-secondary);
+  transition: width var(--transition);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--color-text);
+}
+
+.navbar__link:hover::after,
+.navbar__link--active::after {
+  width: 100%;
+}
+
+.navbar__cta,
+.navbar__mobile-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.2rem 2rem;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius);
+  background: var(--color-secondary);
+  color: var(--color-white);
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.navbar__cta:hover,
+.navbar__mobile-cta:hover {
+  background: var(--color-accent-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-0.2rem);
+}
+
+.navbar__cta span {
+  font-size: 1.8rem;
+}
+
+.navbar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 2.2rem;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.navbar__toggle:hover {
+  border-color: var(--color-secondary);
+  background: var(--color-surface-hover);
+}
+
+.navbar__mobile {
+  display: none;
+}
+
+// TABLETS AND MOBILE
+@media (max-width: 900px) {
+  .navbar__container {
+    min-height: 7.2rem;
+  }
+
+  .navbar__links,
+  .navbar__cta {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: inline-flex;
+  }
+
+  .navbar__mobile {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0 3rem;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    max-height: 0;
+    transition:
+      max-height var(--transition),
+      opacity var(--transition),
+      padding var(--transition),
+      visibility var(--transition);
+  }
+
+  .navbar__mobile--open {
+    max-height: 60rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar__mobile-link {
+    display: block;
+    padding: 1.4rem 1rem;
+    border-radius: 0.8rem;
+    color: var(--color-text-secondary);
+    font-size: 1.6rem;
+    text-decoration: none;
+    transition:
+      color var(--transition),
+      background var(--transition);
+  }
+
+  .navbar__mobile-link:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-accent);
+  }
+
+  .navbar__mobile-cta {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 425px) {
+  .navbar__container {
+    min-height: 6.8rem;
+  }
+
+  .navbar__logo {
+    font-size: 2.4rem;
+  }
+
+  .navbar__mobile {
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+
+  .navbar__mobile--open {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}

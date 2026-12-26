@@ -1,0 +1,86 @@
+
+<section class="about section" id="about">
+  <div class="container-fluid">
+    <div class="about__container">
+
+      <!-- Section Heading -->
+      <div class="about__heading">
+        <span class="about__eyebrow">
+          <span class="about__eyebrow-line"></span>
+          {{ sectionInfo.eyebrow }}
+        </span>
+
+        <h2 class="about__title">
+          {{ sectionInfo.title }}
+          <span>{{ sectionInfo.highlightedTitle }}</span>
+        </h2>
+
+        <p class="about__subtitle">
+          {{ sectionInfo.subtitle }}
+        </p>
+      </div>
+
+      <!-- About Content -->
+      <div class="about__content">
+
+        <div class="about__text">
+          <h3>
+            {{ aboutContent.heading }}
+            <span>{{ aboutContent.highlightedHeading }}</span>
+          </h3>
+
+          @for (paragraph of aboutContent.paragraphs; track $index) {
+            <p>
+              {{ paragraph }}
+            </p>
+          }
+
+          <a
+            class="about__cv-button"
+            [href]="aboutContent.action.href"
+          >
+            {{ aboutContent.action.label }}
+            <i
+              [class]="aboutContent.action.icon"
+              aria-hidden="true"
+            ></i>
+          </a>
+        </div>
+
+        <!-- Highlights -->
+        <div class="about__highlights">
+
+          @for (highlight of highlights; track highlight.title) {
+            <article class="about__card">
+
+              <div class="about__card-icon">
+                <i
+                  [class]="highlight.icon"
+                  aria-hidden="true"
+                ></i>
+              </div>
+
+              <div class="about__card-content">
+                <h4>{{ highlight.title }}</h4>
+                <p>{{ highlight.description }}</p>
+              </div>
+
+            </article>
+          }
+
+        </div>
+
+      </div>
+
+      <!-- Bottom Note -->
+      <div class="about__bottom">
+        <span class="about__bottom-line"></span>
+
+        <p>{{ bottomNote }}</p>
+
+        <span class="about__bottom-line"></span>
+      </div>
+
+    </div>
+  </div>
+</section>

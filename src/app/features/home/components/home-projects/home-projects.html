@@ -1,0 +1,294 @@
+
+<section class="projects section" id="projects">
+  <div class="container-fluid">
+    <div class="projects__header">
+
+      <div class="projects__heading">
+        <span class="projects__eyebrow">
+          <span class="projects__eyebrow-line"></span>
+          {{ sectionInfo.eyebrow }}
+        </span>
+
+        <h2 class="projects__title">
+          {{ sectionInfo.title }}
+          <span>{{ sectionInfo.highlightedTitle }}</span>
+        </h2>
+
+        <p class="projects__description">
+          {{ sectionInfo.description }}
+        </p>
+      </div>
+
+      <a
+        class="projects__github-link"
+        [href]="githubProfile.url"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ githubProfile.label }}
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+
+    </div>
+
+    <div class="projects__grid">
+
+      @for (project of projects; track project.title; let i = $index) {
+        <article class="project-card">
+
+          <div
+            class="project-card__preview"
+            [class.project-card__preview--dashboard]="project.previewType === 'dashboard'"
+            [class.project-card__preview--store]="project.previewType === 'store'"
+            [class.project-card__preview--learning]="project.previewType === 'learning'"
+          >
+
+            <div class="preview-window">
+
+              <div class="preview-window__topbar">
+
+                <div class="preview-window__dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="preview-window__address">
+                  {{ project.title.toLowerCase().replaceAll(' ', '') }}.app
+                </div>
+
+                <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+
+              </div>
+
+              <div class="preview-window__content">
+
+                <aside class="preview-sidebar">
+
+                  <div class="preview-sidebar__logo">
+                    <i
+                      class="fa-solid"
+                      [class]="project.icon"
+                      aria-hidden="true"
+                    ></i>
+                  </div>
+
+                  <span class="preview-sidebar__item preview-sidebar__item--active"></span>
+                  <span class="preview-sidebar__item"></span>
+                  <span class="preview-sidebar__item"></span>
+                  <span class="preview-sidebar__item"></span>
+
+                </aside>
+
+                <div class="preview-main">
+
+                  <div class="preview-main__header">
+                    <div>
+                      <span class="preview-line preview-line--title"></span>
+                      <span class="preview-line preview-line--subtitle"></span>
+                    </div>
+
+                    <span class="preview-avatar"></span>
+                  </div>
+
+                  @if (project.previewType === 'dashboard') {
+
+                    <div class="preview-stats">
+
+                      <div class="preview-stat">
+                        <span></span>
+                        <strong></strong>
+                        <small></small>
+                      </div>
+
+                      <div class="preview-stat">
+                        <span></span>
+                        <strong></strong>
+                        <small></small>
+                      </div>
+
+                      <div class="preview-stat">
+                        <span></span>
+                        <strong></strong>
+                        <small></small>
+                      </div>
+
+                    </div>
+
+                    <div class="preview-chart">
+
+                      <div class="preview-chart__heading"></div>
+
+                      <div class="preview-chart__bars">
+                        @for (bar of previewBars; track $index) {
+                          <span [style.height.%]="bar"></span>
+                        }
+                      </div>
+
+                    </div>
+
+                  } @else if (project.previewType === 'store') {
+
+                    <div class="preview-store-banner">
+
+                      <div class="preview-store-banner__text">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+
+                      <div class="preview-store-banner__shape"></div>
+
+                    </div>
+
+                    <div class="preview-products">
+
+                      <div class="preview-product">
+                        <span class="preview-product__image"></span>
+                        <span class="preview-product__line"></span>
+                        <span class="preview-product__price"></span>
+                      </div>
+
+                      <div class="preview-product">
+                        <span class="preview-product__image"></span>
+                        <span class="preview-product__line"></span>
+                        <span class="preview-product__price"></span>
+                      </div>
+
+                      <div class="preview-product">
+                        <span class="preview-product__image"></span>
+                        <span class="preview-product__line"></span>
+                        <span class="preview-product__price"></span>
+                      </div>
+
+                    </div>
+
+                  } @else {
+
+                    <div class="preview-course-banner">
+
+                      <div class="preview-course-banner__text">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+
+                      <div class="preview-course-banner__icon">
+                        <i class="fa-solid fa-play" aria-hidden="true"></i>
+                      </div>
+
+                    </div>
+
+                    <div class="preview-courses">
+
+                      <div class="preview-course">
+                        <span class="preview-course__image"></span>
+                        <span class="preview-course__line"></span>
+                        <span class="preview-course__line preview-course__line--short"></span>
+                      </div>
+
+                      <div class="preview-course">
+                        <span class="preview-course__image"></span>
+                        <span class="preview-course__line"></span>
+                        <span class="preview-course__line preview-course__line--short"></span>
+                      </div>
+
+                    </div>
+
+                  }
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <span class="project-card__number">
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </span>
+
+          </div>
+
+          <div class="project-card__body">
+
+            <div class="project-card__meta">
+
+              <span class="project-card__category">
+                {{ project.category }}
+              </span>
+
+              <i
+                class="fa-solid fa-arrow-up-right-from-square"
+                aria-hidden="true"
+              ></i>
+
+            </div>
+
+            <h3 class="project-card__title">
+              {{ project.title }}
+            </h3>
+
+            <p class="project-card__description">
+              {{ project.description }}
+            </p>
+
+            @if (project.technologies.length > 0) {
+              <div class="project-card__technologies">
+
+                @for (technology of project.technologies; track technology) {
+                  <span class="project-card__technology">
+                    {{ technology }}
+                  </span>
+                }
+
+              </div>
+            }
+
+            <div class="project-card__actions">
+
+              <a
+                class="project-card__action project-card__action--primary"
+                [href]="project.demoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square"
+                  aria-hidden="true"
+                ></i>
+                Live Demo
+              </a>
+
+              @if (project.githubUrl) {
+                <a
+                  class="project-card__action project-card__action--secondary"
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  Source Code
+                </a>
+              }
+
+            </div>
+
+          </div>
+
+        </article>
+      }
+
+    </div>
+
+    <div class="projects__footer">
+
+      <span class="projects__footer-icon">
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+      </span>
+
+      <p>{{ footerText }}</p>
+
+    </div>
+
+  </div>
+</section>

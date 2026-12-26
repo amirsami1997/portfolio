@@ -1,0 +1,74 @@
+
+<header class="navbar">
+  <div class="container-fluid navbar__container">
+
+    <a
+      class="navbar__logo"
+      href="#home"
+      [attr.aria-label]="profile.firstName + ' - Home'"
+      (click)="closeMenu()"
+    >
+      {{ profile.brand }}<span> {{ profile.extension }}</span>
+    </a>
+
+    <nav class="navbar__links" aria-label="Main navigation">
+      @for (link of navLinks; track link.href; let first = $first) {
+        <a
+          class="navbar__link"
+          [class.navbar__link--active]="first"
+          [href]="link.href"
+          (click)="closeMenu()"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <a class="navbar__cta" href="#contact" (click)="closeMenu()">
+      {{ profile.ctaText }}
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <button
+      class="navbar__toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-navigation"
+      [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      (click)="toggleMenu()"
+    >
+      <span>{{ menuOpen() ? '✕' : '☰' }}</span>
+    </button>
+
+  </div>
+
+  <nav
+    id="mobile-navigation"
+    class="navbar__mobile"
+    [class.navbar__mobile--open]="menuOpen()"
+    aria-label="Mobile navigation"
+    [attr.inert]="menuOpen() ? null : ''"
+  >
+    @for (link of navLinks; track link.href) {
+      <a
+        class="navbar__mobile-link"
+        [href]="link.href"
+        (click)="closeMenu()"
+      >
+        {{ link.label }}
+      </a>
+    }
+
+    <a
+      class="navbar__mobile-cta"
+      href="#contact"
+      (click)="closeMenu()"
+    >
+      {{ profile.ctaText }}
+      <i
+        class="fa-solid fa-arrow-up-right-from-square"
+        aria-hidden="true"
+      ></i>
+    </a>
+  </nav>
+</header>
